@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 128 34% 8%;
+    --primary: 128 27% 21%;
+    --primary-foreground: 91 31% 62%;
+    --secondary: 127 17% 41%;
+    --secondary-foreground: 128 34% 8%;
+    --accent: 127 17% 41%;
+    --accent-foreground: 128 34% 8%;
+    --muted: 91 31% 62%;
+    --muted-foreground: 128 24% 18%;
+    --border: 127 17% 41%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-body antialiased overflow-x-hidden;
+  }
+}

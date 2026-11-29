@@ -1,0 +1,137 @@
+import { useState } from 'react'
+import PageBanner from '../components/PageBanner'
+import { MapPin, Phone, Mail, Send, CheckCircle2 } from 'lucide-react'
+
+export default function ContactPage() {
+  const [submitted, setSubmitted] = useState(false)
+  const [form, setForm] = useState({ name: '', email: '', phone: '', course: 'B.Pharm (100 Seats)', message: '' })
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    setSubmitted(true)
+  }
+
+  return (
+    <div>
+      <PageBanner
+        title="Contact Us"
+        subtitle="Get in touch with GTN College of Pharmacy, Dindigul for admissions, academics, and campus visits."
+      />
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+          {/* Contact Details */}
+          <div className="space-y-8">
+            <div>
+              <h2 className="text-3xl font-bold mb-4" style={{ fontFamily: 'Georgia, serif', color: '#27442B' }}>
+                GTN College of Pharmacy
+              </h2>
+              <p className="text-gray-600 leading-relaxed">
+                An Institution of G.T. Narayanaswamy Naidu Charitable Trust (G.T.N. Group of Institutions).
+                Welcoming our inaugural 2026–27 batch for B.Pharm and D.Pharm.
+              </p>
+            </div>
+            <div className="space-y-4">
+              <div className="flex items-start gap-4 p-4 rounded-xl bg-[#CBE0B9]">
+                <MapPin size={24} style={{ color: '#567A5A' }} className="flex-shrink-0 mt-1" />
+                <div>
+                  <h4 className="font-bold text-sm" style={{ color: '#27442B' }}>Campus Address</h4>
+                  <p className="text-gray-600 text-sm">Old Karur Road, G.T.N. Nagar, Dindigul – 624 005, Tamil Nadu.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4 p-4 rounded-xl bg-[#CBE0B9]">
+                <Phone size={24} style={{ color: '#567A5A' }} className="flex-shrink-0 mt-1" />
+                <div>
+                  <h4 className="font-bold text-sm" style={{ color: '#27442B' }}>Admissions Helplines</h4>
+                  <p className="text-gray-600 text-sm">+91 73977 83313 | +91 73977 93313</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4 p-4 rounded-xl bg-[#CBE0B9]">
+                <Mail size={24} style={{ color: '#567A5A' }} className="flex-shrink-0 mt-1" />
+                <div>
+                  <h4 className="font-bold text-sm" style={{ color: '#27442B' }}>Email</h4>
+                  <p className="text-gray-600 text-sm">info@gtnpharmacy.ac.in</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Enquiry Form */}
+          <div className="p-8 rounded-2xl bg-[#9EBC82] border border-gray-200">
+            {submitted ? (
+              <div className="text-center py-12 space-y-4">
+                <CheckCircle2 size={48} className="mx-auto text-green-600" />
+                <h3 className="text-2xl font-bold" style={{ color: '#27442B' }}>Thank You!</h3>
+                <p className="text-gray-600 text-sm">
+                  Your enquiry for <strong>{form.course}</strong> has been received. Our admissions team will contact you shortly.
+                </p>
+                <button
+                  onClick={() => setSubmitted(false)}
+                  className="px-6 py-2 rounded-lg text-sm font-semibold text-white"
+                  style={{ backgroundColor: '#27442B' }}
+                >
+                  Send Another Enquiry
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <h3 className="text-2xl font-bold mb-2" style={{ color: '#27442B', fontFamily: 'Georgia, serif' }}>
+                  Admission &amp; General Enquiry
+                </h3>
+                <input
+                  type="text"
+                  required
+                  placeholder="Full Name"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-[#27442B]"
+                />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input
+                    type="email"
+                    required
+                    placeholder="Email Address"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-[#27442B]"
+                  />
+                  <input
+                    type="tel"
+                    required
+                    placeholder="Phone Number"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-[#27442B]"
+                  />
+                </div>
+                <select
+                  value={form.course}
+                  onChange={(e) => setForm({ ...form, course: e.target.value })}
+                  className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-[#27442B]"
+                >
+                  <option>B.Pharm (100 Seats)</option>
+                  <option>D.Pharm (60 Seats)</option>
+                  <option>General / Campus Visit</option>
+                </select>
+                <textarea
+                  rows="4"
+                  placeholder="Your Message"
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-[#27442B]"
+                />
+                <button
+                  type="submit"
+                  className="w-full py-3 rounded-lg font-semibold text-sm text-white flex items-center justify-center gap-2 hover:opacity-95 transition-opacity"
+                  style={{ backgroundColor: '#27442B' }}
+                >
+                  <Send size={16} />
+                  Submit Enquiry
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
