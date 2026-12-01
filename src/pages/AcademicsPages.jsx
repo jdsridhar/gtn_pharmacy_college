@@ -7,7 +7,7 @@ export function BPharmPage() {
       <PageBanner
         category="Academics"
         title="B.Pharm (Bachelor of Pharmacy)"
-        subtitle="4-Year Undergraduate Degree Programme • 100 Seats • Inaugural Batch 2026–27"
+        subtitle="4-Year Undergraduate Degree Programme • 100 Seats"
       />
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -51,10 +51,6 @@ export function BPharmPage() {
                   <span className="text-white/70">Annual Intake</span>
                   <span className="font-semibold" style={{ color: '#567A5A' }}>100 Seats</span>
                 </div>
-                <div className="flex justify-between border-b border-white/15 pb-2">
-                  <span className="text-white/70">First Batch</span>
-                  <span className="font-semibold">2026–27</span>
-                </div>
                 <div className="flex justify-between">
                   <span className="text-white/70">Approval</span>
                   <span className="font-semibold">PCI, New Delhi</span>
@@ -83,7 +79,7 @@ export function DPharmPage() {
       <PageBanner
         category="Academics"
         title="D.Pharm (Diploma in Pharmacy)"
-        subtitle="2-Year Diploma Programme • 60 Seats • Inaugural Batch 2026–27"
+        subtitle="2-Year Diploma Programme • 60 Seats"
       />
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -126,10 +122,6 @@ export function DPharmPage() {
                 <div className="flex justify-between border-b border-white/15 pb-2">
                   <span className="text-white/70">Annual Intake</span>
                   <span className="font-semibold" style={{ color: '#567A5A' }}>60 Seats</span>
-                </div>
-                <div className="flex justify-between border-b border-white/15 pb-2">
-                  <span className="text-white/70">First Batch</span>
-                  <span className="font-semibold">2026–27</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-white/70">Regulation</span>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Phone, FileText, CreditCard, Users, Menu, X, ChevronDown } from 'lucide-react'
+import { Phone, CreditCard, Users, Menu, X, ChevronDown } from 'lucide-react'
 
 const navItems = [
   {
@@ -84,17 +84,8 @@ export default function Header() {
             </a>
           </div>
           <div className="flex items-center gap-3 text-xs">
-            <a
-              href="https://www.nirfindia.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 bg-white/10 hover:bg-white/20 px-2 py-1 rounded transition-colors"
-            >
-              <FileText size={12} />
-              <span>NIRF</span>
-            </a>
             <Link
-              to="/admissions/fee-structure"
+              to="/student-fee-payment"
               className="flex items-center gap-1 bg-[#567A5A] hover:bg-[#385A3D] text-white font-semibold px-2 py-1 rounded transition-colors"
             >
               <CreditCard size={12} />
@@ -123,7 +114,7 @@ export default function Header() {
             />
             <div className="hidden sm:block">
               <div className="font-bold text-base leading-tight" style={{ color: '#27442B' }}>GTN College of Pharmacy</div>
-              <div className="text-xs text-gray-500">Estd. 2026 | Batch 2026–27</div>
+              <div className="text-xs text-gray-500">Estd. 2026</div>
             </div>
           </Link>
 
@@ -245,7 +236,7 @@ export default function Header() {
               style={{ backgroundColor: '#567A5A', color: '#ffffff' }}
               onClick={() => setMobileOpen(false)}
             >
-              Apply Now – Admissions Open 2026-27
+              Apply Now – Admissions Open
             </Link>
           </div>
         </div>

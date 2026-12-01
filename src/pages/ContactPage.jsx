@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import PageBanner from '../components/PageBanner'
-import { MapPin, Phone, Mail, Send, CheckCircle2 } from 'lucide-react'
+import { MapPin, Phone, Mail, Send, CheckCircle2, ExternalLink } from 'lucide-react'
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
@@ -48,7 +48,7 @@ export default function ContactPage() {
               </h2>
               <p className="text-gray-600 leading-relaxed">
                 An Institution of G.T. Narayanaswamy Naidu Charitable Trust (G.T.N. Group of Institutions).
-                Welcoming our inaugural 2026–27 batch for B.Pharm and D.Pharm.
+                Welcoming our inaugural batch for B.Pharm and D.Pharm.
               </p>
             </div>
             <div className="space-y-4">
@@ -156,6 +156,42 @@ export default function ContactPage() {
                 </button>
               </form>
             )}
+          </div>
+        </div>
+      </section>
+
+      {/* Google Map */}
+      <section className="pb-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+            <div>
+              <h3 className="text-2xl font-bold" style={{ fontFamily: 'Georgia, serif', color: '#27442B' }}>
+                Find Us on Google Maps
+              </h3>
+              <p className="text-sm text-gray-600">
+                GTN College of Pharmacy, Old Karur Road, G.T.N. Nagar, Dindigul – 624 005, Tamil Nadu.
+              </p>
+            </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=GTN+College+of+Pharmacy,+Old+Karur+Road,+G.T.N.+Nagar,+Dindigul,+Tamil+Nadu+624005"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white self-start sm:self-auto hover:opacity-95 transition-opacity"
+              style={{ backgroundColor: '#27442B' }}
+            >
+              <ExternalLink size={16} />
+              Open in Google Maps
+            </a>
+          </div>
+          <div className="rounded-2xl overflow-hidden border border-[#CBE0B9] shadow-sm bg-[#f9fafb]">
+            <iframe
+              title="GTN College of Pharmacy Location Map"
+              src="https://www.google.com/maps?q=GTN+College+of+Pharmacy,+Old+Karur+Road,+G.T.N.+Nagar,+Dindigul,+Tamil+Nadu+624005&output=embed"
+              className="w-full h-[380px] sm:h-[440px] border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
         </div>
       </section>

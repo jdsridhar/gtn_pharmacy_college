@@ -35,6 +35,7 @@ import {
   FeeStructurePage,
   ScholarshipsPage,
   ContactAdmissionsPage,
+  StudentFeePaymentPage,
 } from './pages/AdmissionsPages'
 import ContactPage from './pages/ContactPage'
 
@@ -87,6 +88,7 @@ function App() {
             <Route path="/admissions/fee-structure" element={<FeeStructurePage />} />
             <Route path="/admissions/scholarships" element={<ScholarshipsPage />} />
             <Route path="/admissions/contact-admissions" element={<ContactAdmissionsPage />} />
+            <Route path="/student-fee-payment" element={<StudentFeePaymentPage />} />
 
             {/* Contact */}
             <Route path="/contact" element={<ContactPage />} />

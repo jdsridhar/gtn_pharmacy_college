@@ -15,8 +15,9 @@ const quickLinks = [
   { label: 'GTN Nursing College', href: 'https://gtnnursingcollege.ac.in/', external: true },
   { label: 'GTN Law College', href: 'https://gtnlawcollege.ac.in/', external: true },
   { label: 'GTN BNYS College', href: 'https://www.gtnbnyscollege.ac.in/', external: true },
+  { label: 'GTN Engineering College', href: 'https://gtncollegeoftechnology.ac.in/', external: true },
+  { label: 'GTN Allied Health Sciences', href: 'https://gtngroupofinstitutions.in/', external: true },
   { label: 'Campus Infrastructure', to: '/infrastructure/campus' },
-  { label: 'NIRF', href: 'https://www.nirfindia.org/', external: true },
 ]
 
 export default function Footer() {
@@ -36,7 +37,7 @@ export default function Footer() {
               </div>
               <div>
                 <h3 className="font-bold text-lg leading-tight">GTN College of Pharmacy</h3>
-                <p className="text-xs text-white/60">Inaugural Batch 2026–27</p>
+                <p className="text-xs text-white/60">Inaugural Batch</p>
               </div>
             </div>
             <p className="text-white/60 text-sm">

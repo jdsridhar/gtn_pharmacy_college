@@ -86,7 +86,7 @@ export function AchievementsPage() {
     { title: '60+ Years of Trust Legacy', desc: 'Established in 1963–64 by G.T. Narayanaswamy Naidu Charitable Trust.' },
     { title: 'NAAC A++ Group Heritage', desc: 'Flagship sister institution G.T.N. Arts College accredited with NAAC A++ Grade.' },
     { title: 'Multi-Disciplinary Healthcare Hub', desc: 'Nursing, Naturopathy & Yogic Science, Paramedical, and now Pharmacy under one roof.' },
-    { title: 'Inaugural Batch 2026–27', desc: 'Launching B.Pharm (100 seats) and D.Pharm (60 seats) with PCI approval norms.' },
+    { title: 'Inaugural Batch', desc: 'Launching B.Pharm (100 seats) and D.Pharm (60 seats) with PCI approval norms.' },
   ]
 
   return (

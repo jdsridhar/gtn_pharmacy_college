@@ -23,7 +23,7 @@ export function AboutUsPage() {
                 <strong>G.T.N. Group of Institutions</strong> in Dindigul, Tamil Nadu.
               </p>
               <p className="text-gray-600 leading-relaxed mb-6">
-                Launching our inaugural academic batch in <strong>2026–27</strong> with{' '}
+                Launching our inaugural academic batch with{' '}
                 <strong>B.Pharm (100 seats)</strong> and <strong>D.Pharm (60 seats)</strong>, we combine
                 over six decades of educational heritage with modern pharmaceutical laboratories, clinical
                 hospital tie-ups, and dedicated faculty mentorship.
@@ -83,7 +83,7 @@ export function OurTrustPage() {
     'G.T.N. Law College — Est. 2022',
     'G.T.N. College of Engineering & Technology',
     'G.T.N. College of Agriculture & Paramedical Sciences',
-    'G.T.N. College of Pharmacy — Inaugural Batch 2026–27',
+    'G.T.N. College of Pharmacy — Inaugural Batch',
   ]
 
   return (
@@ -154,7 +154,7 @@ export function PrincipalPage() {
       <PageBanner
         category="About"
         title="Principal"
-        subtitle="Academic leadership guiding GTN College of Pharmacy's inaugural 2026–27 batch."
+        subtitle="Academic leadership guiding GTN College of Pharmacy's inaugural batch."
       />
       <section className="py-16 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -183,7 +183,7 @@ export function PrincipalPage() {
               </div>
               <p className="text-gray-700 leading-relaxed">
                 &ldquo;Welcome to GTN College of Pharmacy. As we embark on our inaugural academic journey in
-                2026–27 with B.Pharm (100 seats) and D.Pharm (60 seats), our focus is on nurturing competent,
+                with B.Pharm (100 seats) and D.Pharm (60 seats), our focus is on nurturing competent,
                 compassionate, and research-driven pharmacy professionals.&rdquo;
               </p>
               <p className="text-gray-700 leading-relaxed">
@@ -228,7 +228,7 @@ export function FacultyStaffPage() {
       <PageBanner
         category="About"
         title="Faculty & Staff"
-        subtitle="Dedicated academicians and pharmacy professionals mentoring our inaugural 2026–27 batch."
+        subtitle="Dedicated academicians and pharmacy professionals mentoring our inaugural batch."
       />
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -274,14 +274,14 @@ export function HandbookCalendarPage() {
       <PageBanner
         category="About"
         title="Handbook & Calendar"
-        subtitle="Academic Calendar 2026–27 and Student Code of Conduct for GTN College of Pharmacy."
+        subtitle="Academic Calendar and Student Code of Conduct for GTN College of Pharmacy."
       />
       <section className="py-16 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div>
             <h2 className="text-2xl font-bold mb-6 flex items-center gap-2" style={{ color: '#27442B', fontFamily: 'Georgia, serif' }}>
               <Calendar size={24} style={{ color: '#567A5A' }} />
-              Academic Calendar 2026–27 (Inaugural Batch)
+              Academic Calendar (Inaugural Batch)
             </h2>
             <div className="space-y-3">
               {milestones.map((m) => (

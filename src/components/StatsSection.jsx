@@ -1,7 +1,7 @@
 const stats = [
   { value: '100', label: 'B.Pharm Seats' },
   { value: '60', label: 'D.Pharm Seats' },
-  { value: '2026–27', label: 'Inaugural Batch' },
+  { value: '1st', label: 'Inaugural Batch' },
   { value: 'PCI', label: 'Approved Institution' },
 ]
 

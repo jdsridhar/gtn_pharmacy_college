@@ -50,7 +50,7 @@ export default function AboutSection() {
                 GTN College of Pharmacy carries forward over six decades of academic excellence.
               </p>
               <p className="text-gray-600 leading-relaxed">
-                Launching our <strong>inaugural batch in 2026–27</strong> with <strong>B.Pharm (100 seats)</strong> and{' '}
+                Launching our <strong>inaugural batch</strong> with <strong>B.Pharm (100 seats)</strong> and{' '}
                 <strong>D.Pharm (60 seats)</strong>, we are committed to nurturing skilled, ethical, and compassionate
                 pharmacy professionals through modern laboratories, clinical training, and dedicated mentorship.
               </p>

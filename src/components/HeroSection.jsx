@@ -23,7 +23,7 @@ export default function HeroSection() {
               Shaping the Future of Pharmaceutical Care
             </h1>
             <p className="text-white/80 text-base sm:text-lg mb-8 max-w-lg">
-              GTN College of Pharmacy welcomes its inaugural batch for 2026–27, offering B.Pharm (100 seats) 
+              GTN College of Pharmacy welcomes its inaugural batch, offering B.Pharm (100 seats)
               and D.Pharm (60 seats) with modern laboratories and clinical training.
             </p>
             <a

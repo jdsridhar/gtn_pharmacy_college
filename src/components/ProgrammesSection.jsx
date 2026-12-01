@@ -6,7 +6,7 @@ const programmes = [
     name: 'Bachelor of Pharmacy',
     duration: '4 Years',
     seats: '100 Seats',
-    intake: '2026–27 (1st Batch)',
+    intake: '1st Batch',
     description:
       'A comprehensive undergraduate program covering pharmaceutical sciences, drug formulation, pharmacology, and clinical pharmacy. Approved by PCI and affiliated to The Tamil Nadu Dr. M.G.R. Medical University.',
     highlights: ['PCI Approved', 'Affiliated to TNMGRMU', '100 Intake Seats'],
@@ -19,7 +19,7 @@ const programmes = [
     name: 'Diploma in Pharmacy',
     duration: '2 Years',
     seats: '60 Seats',
-    intake: '2026–27 (1st Batch)',
+    intake: '1st Batch',
     description:
       'A diploma-level pharmacy program designed to train students in pharmacy practice, drug dispensing, and community health. Approved by PCI and the State Pharmacy Council of Tamil Nadu.',
     highlights: ['PCI Approved', 'State Pharmacy Council', '60 Intake Seats'],
@@ -48,7 +48,7 @@ export default function ProgrammesSection() {
             Academic Programmes
           </h2>
           <p className="text-gray-600 max-w-2xl mx-auto text-base leading-relaxed">
-            GTN College of Pharmacy proudly launches its <strong>first batch in 2026–27</strong> with
+            GTN College of Pharmacy proudly launches its <strong>first batch</strong> with
             two PCI-approved programmes. Begin your pharmacy career with us.
           </p>
         </div>
@@ -60,7 +60,7 @@ export default function ProgrammesSection() {
         >
           <Award size={40} className="flex-shrink-0 text-white" />
           <div>
-            <p className="font-bold text-lg text-white">🎉 Admissions Open — First Batch 2026–27!</p>
+            <p className="font-bold text-lg text-white">🎉 Admissions Open — First Batch!</p>
             <p className="text-white/90 text-sm">
               GTN College of Pharmacy is accepting applications for B.Pharm (100 seats) and D.Pharm (60 seats). Be part of our founding batch!
             </p>

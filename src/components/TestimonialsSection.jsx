@@ -18,7 +18,7 @@ const highlights = [
     name: '60+ Years of Educational Heritage',
     role: 'G.T. Narayanaswamy Naidu Charitable Trust (Est. 1963)',
     quote:
-      'Building on over six decades of academic leadership across Arts & Science (NAAC A++), Engineering, Nursing, Naturopathy & Yoga, Law, and Agriculture, GTN Group proudly launches its inaugural Pharmacy batch in 2026–27.',
+      'Building on over six decades of academic leadership across Arts & Science (NAAC A++), Engineering, Nursing, Naturopathy & Yoga, Law, and Agriculture, GTN Group proudly launches its inaugural Pharmacy batch.',
   },
 ]
 

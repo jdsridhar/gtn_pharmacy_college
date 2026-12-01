@@ -1,4 +1,5 @@
 import 'dotenv/config'
+import crypto from 'node:crypto'
 import express from 'express'
 import cors from 'cors'
 import nodemailer from 'nodemailer'
@@ -34,6 +35,82 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
+}
+
+const GOOGLE_SHEET_ID =
+  process.env.GOOGLE_SHEET_ID || '1n90Ai1W2-yUt0eQYSiAhFefeFpDxK4LoHgRdRviJOgE'
+const GOOGLE_SHEET_RANGE = process.env.GOOGLE_SHEET_RANGE || 'Sheet1!A:F'
+
+async function getGoogleAccessToken(email, rawPrivateKey) {
+  const now = Math.floor(Date.now() / 1000)
+  const header = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).toString('base64url')
+  const claim = Buffer.from(
+    JSON.stringify({
+      iss: email,
+      scope: 'https://www.googleapis.com/auth/spreadsheets',
+      aud: 'https://oauth2.googleapis.com/token',
+      exp: now + 3600,
+      iat: now,
+    })
+  ).toString('base64url')
+  const signingInput = `${header}.${claim}`
+  const privateKey = rawPrivateKey.replace(/\\n/g, '\n')
+  const signature = crypto.sign('RSA-SHA256', Buffer.from(signingInput), privateKey).toString('base64url')
+
+  const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion: `${signingInput}.${signature}`,
+    }),
+  })
+  if (!tokenRes.ok) {
+    throw new Error(`Google OAuth error ${tokenRes.status}: ${await tokenRes.text()}`)
+  }
+  const { access_token: accessToken } = await tokenRes.json()
+  return accessToken
+}
+
+async function saveEnquiryToGoogleSheet(row) {
+  const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim()
+  if (webhookUrl) {
+    const res = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...row, sheetId: GOOGLE_SHEET_ID }),
+    })
+    if (!res.ok) {
+      throw new Error(`Google Sheets webhook error ${res.status}: ${await res.text()}`)
+    }
+    return true
+  }
+
+  const saEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim()
+  const saKey = process.env.GOOGLE_PRIVATE_KEY?.trim()
+  if (saEmail && saKey) {
+    const token = await getGoogleAccessToken(saEmail, saKey)
+    const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(
+      GOOGLE_SHEET_ID
+    )}/values/${encodeURIComponent(GOOGLE_SHEET_RANGE)}:append?valueInputOption=USER_ENTERED`
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        values: [[row.submittedAt, row.name, row.email, row.phone, row.course, row.message]],
+      }),
+    })
+    if (!res.ok) {
+      throw new Error(`Google Sheets API error ${res.status}: ${await res.text()}`)
+    }
+    return true
+  }
+
+  console.warn('Google Sheets not configured (set GOOGLE_SHEETS_WEBHOOK_URL or service account env vars).')
+  return false
 }
 
 app.get('/api/health', (_req, res) => {
@@ -110,7 +187,21 @@ app.post('/api/enquiry', async (req, res) => {
       `,
     })
 
-    return res.json({ ok: true })
+    let sheetSaved = false
+    try {
+      sheetSaved = await saveEnquiryToGoogleSheet({
+        submittedAt,
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        course: cleanCourse,
+        message: cleanMessage,
+      })
+    } catch (sheetErr) {
+      console.error('Google Sheets save error:', sheetErr)
+    }
+
+    return res.json({ ok: true, sheetSaved })
   } catch (err) {
     console.error('SMTP send error:', err)
     return res.status(500).json({ error: 'Failed to send enquiry email.' })

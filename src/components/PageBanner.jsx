@@ -24,7 +24,7 @@ export default function PageBanner({ title, subtitle, category, bgImage }) {
             </>
           )}
           <ChevronRight size={14} />
-          <span style={{ color: '#567A5A' }} className="font-medium">
+          <span style={{ color: '#CBE0B9' }} className="font-semibold">
             {title}
           </span>
         </div>
