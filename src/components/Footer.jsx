@@ -128,21 +128,24 @@ export default function Footer() {
               <li className="flex gap-3 items-center">
                 <Phone size={16} className="flex-shrink-0" style={{ color: '#567A5A' }} />
                 <div className="flex flex-col text-sm">
-                  <a href="tel:+917397783313" className="text-white/70 hover:text-white transition-colors">
-                    +91 73977 83313
+                  <a href="tel:+917904459991" className="text-white/70 hover:text-white transition-colors">
+                    +91 7904459991
                   </a>
-                  <a href="tel:+917397793313" className="text-white/70 hover:text-white transition-colors">
-                    +91 73977 93313
+                  <a href="tel:+918870208723" className="text-white/70 hover:text-white transition-colors">
+                    +91 8870208723
+                  </a>
+                  <a href="tel:+917449033313" className="text-white/70 hover:text-white transition-colors">
+                    +91 7449033313
                   </a>
                 </div>
               </li>
               <li className="flex gap-3 items-center">
                 <Mail size={16} className="flex-shrink-0" style={{ color: '#567A5A' }} />
                 <a
-                  href="mailto:info@gtnpharmacy.ac.in"
+                  href="mailto:gtnpharmacy2024@gmail.com"
                   className="text-white/70 hover:text-white text-sm transition-colors"
                 >
-                  info@gtnpharmacy.ac.in
+                  gtnpharmacy2024@gmail.com
                 </a>
               </li>
             </ul>

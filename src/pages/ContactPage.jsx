@@ -42,14 +42,14 @@ export default function ContactPage() {
                 <Phone size={24} style={{ color: '#567A5A' }} className="flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="font-bold text-sm" style={{ color: '#27442B' }}>Admissions Helplines</h4>
-                  <p className="text-gray-600 text-sm">+91 73977 83313 | +91 73977 93313</p>
+                  <p className="text-gray-600 text-sm">+91 7904459991 | +91 8870208723 | +91 7449033313</p>
                 </div>
               </div>
               <div className="flex items-start gap-4 p-4 rounded-xl bg-[#CBE0B9]">
                 <Mail size={24} style={{ color: '#567A5A' }} className="flex-shrink-0 mt-1" />
                 <div>
                   <h4 className="font-bold text-sm" style={{ color: '#27442B' }}>Email</h4>
-                  <p className="text-gray-600 text-sm">info@gtnpharmacy.ac.in</p>
+                  <p className="text-gray-600 text-sm">gtnpharmacy2024@gmail.com</p>
                 </div>
               </div>
             </div>

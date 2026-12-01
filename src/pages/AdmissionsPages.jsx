@@ -137,10 +137,9 @@ export function ContactAdmissionsPage() {
           <div className="p-8 rounded-2xl bg-[#27442B] text-white space-y-4">
             <Phone size={32} style={{ color: '#567A5A' }} />
             <h3 className="text-2xl font-bold">Admission Helplines</h3>
-            <p className="text-white/80 text-sm">Tamil Nadu: <a href="tel:+917397783313" className="underline">+91 73977 83313</a> / <a href="tel:+917397793313" className="underline">+91 73977 93313</a></p>
-            <p className="text-white/80 text-sm">Kerala: +91 94817 77000 / +91 90486 36999</p>
-            <p className="text-white/80 text-sm">Andhra Pradesh: +91 90031 97410 / +91 99851 11131</p>
-          </div>
+            <p className="text-white/80 text-sm">Contact: <a href="tel:+917904459991" className="underline">+91 7904459991</a> / <a href="tel:+918870208723" className="underline">+91 8870208723</a> / <a href="tel:+917449033313" className="underline">+91 7449033313</a></p>
+            <p className="text-white/80 text-sm">Email: <a href="mailto:gtnpharmacy2024@gmail.com" className="underline">gtnpharmacy2024@gmail.com</a></p>
+            </div>
           <div className="p-8 rounded-2xl bg-[#9EBC82] space-y-4">
             <MapPin size={32} style={{ color: '#27442B' }} />
             <h3 className="text-2xl font-bold" style={{ color: '#27442B' }}>Campus Admissions Office</h3>

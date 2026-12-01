@@ -68,14 +68,19 @@ export default function Header() {
       <div style={{ backgroundColor: '#27442B' }} className="text-white text-sm py-2">
         <div className="max-w-7xl mx-auto px-4 flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-4">
-            <a href="tel:+917397783313" className="flex items-center gap-1 hover:text-[#9EBC82] transition-colors">
+            <a href="tel:+917904459991" className="flex items-center gap-1 hover:text-[#9EBC82] transition-colors">
               <Phone size={14} />
-              <span>+91 73977 83313</span>
+              <span>+91 7904459991</span>
             </a>
             <span className="hidden sm:inline text-white/40">|</span>
-            <a href="tel:+917397793313" className="hidden sm:flex items-center gap-1 hover:text-[#9EBC82] transition-colors">
+            <a href="tel:+918870208723" className="hidden sm:flex items-center gap-1 hover:text-[#9EBC82] transition-colors">
               <Phone size={14} />
-              <span>+91 73977 93313</span>
+              <span>+91 8870208723</span>
+            </a>
+            <span className="hidden md:inline text-white/40">|</span>
+            <a href="tel:+917449033313" className="hidden md:flex items-center gap-1 hover:text-[#9EBC82] transition-colors">
+              <Phone size={14} />
+              <span>+91 7449033313</span>
             </a>
           </div>
           <div className="flex items-center gap-3 text-xs">
