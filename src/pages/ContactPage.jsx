@@ -4,11 +4,32 @@ import { MapPin, Phone, Mail, Send, CheckCircle2 } from 'lucide-react'
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
   const [form, setForm] = useState({ name: '', email: '', phone: '', course: 'B.Pharm (100 Seats)', message: '' })
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSubmitted(true)
+    setLoading(true)
+    setError('')
+    try {
+      const apiBase = import.meta.env.VITE_API_URL || ''
+      const res = await fetch(`${apiBase}/api/enquiry`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to send enquiry. Please try again.')
+      }
+      setSubmitted(true)
+      setForm({ name: '', email: '', phone: '', course: 'B.Pharm (100 Seats)', message: '' })
+    } catch (err) {
+      setError(err.message || 'Unable to send enquiry right now. Please call our admission helpline.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -119,13 +140,19 @@ export default function ContactPage() {
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   className="w-full px-4 py-3 rounded-lg border border-gray-200 bg-white text-sm focus:outline-none focus:border-[#27442B]"
                 />
+                {error && (
+                  <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-2">
+                    {error}
+                  </p>
+                )}
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-lg font-semibold text-sm text-white flex items-center justify-center gap-2 hover:opacity-95 transition-opacity"
+                  disabled={loading}
+                  className="w-full py-3 rounded-lg font-semibold text-sm text-white flex items-center justify-center gap-2 hover:opacity-95 transition-opacity disabled:opacity-60"
                   style={{ backgroundColor: '#27442B' }}
                 >
                   <Send size={16} />
-                  Submit Enquiry
+                  {loading ? 'Sending Enquiry...' : 'Submit Enquiry'}
                 </button>
               </form>
             )}
