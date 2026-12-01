@@ -10,7 +10,7 @@ export default function AboutSection() {
               style={{ height: '550px' }}
             >
               <img
-                src="https://www.gtnartscollege.ac.in/images/about/college-profile.jpg"
+                src="/images/Trust%20Image.png"
                 alt="GTN College of Pharmacy Campus"
                 className="w-full h-full object-cover"
                 onError={(e) => {

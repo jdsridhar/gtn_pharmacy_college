@@ -41,7 +41,7 @@ export function AboutUsPage() {
             </div>
             <div className="rounded-2xl overflow-hidden shadow-xl h-96">
               <img
-                src="https://www.gtnartscollege.ac.in/images/about/college-profile.jpg"
+                src="/images/Trust%20Image.png"
                 alt="GTN College of Pharmacy"
                 className="w-full h-full object-cover"
                 onError={(e) => { e.currentTarget.src = '/images/image_8.webp' }}
