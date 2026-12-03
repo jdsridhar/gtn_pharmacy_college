@@ -20,15 +20,15 @@ export default function ContactPage() {
       if (webhookUrl) {
         const res = await fetch(webhookUrl, {
           method: 'POST',
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             ...form,
             submittedAt: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
           }),
         })
-        const data = await res.json().catch(() => null)
-        if (!res.ok || (data && data.ok === false)) {
-          throw new Error(data?.error || 'Failed to send enquiry. Please try again.')
+        if (res.type !== 'opaque' && !res.ok) {
+          throw new Error('Failed to send enquiry. Please try again.')
         }
       } else {
         const res = await fetch(`${apiBase}/api/enquiry`, {
