@@ -4,6 +4,7 @@ import { MapPin, Phone, Mail, Send, CheckCircle2, ExternalLink } from 'lucide-re
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
+  const [submittedCourse, setSubmittedCourse] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [form, setForm] = useState({ name: '', email: '', phone: '', course: 'B.Pharm (100 Seats)', message: '' })
@@ -23,6 +24,7 @@ export default function ContactPage() {
       if (!res.ok) {
         throw new Error(data.error || 'Failed to send enquiry. Please try again.')
       }
+      setSubmittedCourse(form.course)
       setSubmitted(true)
       setForm({ name: '', email: '', phone: '', course: 'B.Pharm (100 Seats)', message: '' })
     } catch (err) {
@@ -83,7 +85,7 @@ export default function ContactPage() {
                 <CheckCircle2 size={48} className="mx-auto text-green-600" />
                 <h3 className="text-2xl font-bold" style={{ color: '#27442B' }}>Thank You!</h3>
                 <p className="text-gray-600 text-sm">
-                  Your enquiry for <strong>{form.course}</strong> has been received. Our admissions team will contact you shortly.
+                  Your enquiry for <strong>{submittedCourse}</strong> has been received. Our admissions team will contact you shortly.
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}

@@ -1,11 +1,14 @@
 import 'dotenv/config'
 import crypto from 'node:crypto'
+import dns from 'node:dns'
 import express from 'express'
 import cors from 'cors'
 import nodemailer from 'nodemailer'
 import path from 'path'
 import fs from 'fs'
 import { fileURLToPath } from 'url'
+
+dns.setDefaultResultOrder('ipv4first')
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
@@ -22,6 +25,9 @@ const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST || 'smtp.gmail.com',
   port: Number(process.env.SMTP_PORT) || 465,
   secure: (Number(process.env.SMTP_PORT) || 465) === 465,
+  family: 4,
+  dnsTimeout: 15000,
+  connectionTimeout: 15000,
   auth: {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
@@ -131,7 +137,7 @@ app.post('/api/enquiry', async (req, res) => {
     const cleanCourse = course?.trim() || 'General Enquiry'
     const cleanMessage = message?.trim() || '—'
 
-    await transporter.sendMail({
+    const mailInfo = await transporter.sendMail({
       from: `"GTN College of Pharmacy Website" <${process.env.SMTP_USER}>`,
       to: process.env.ENQUIRY_TO || 'gtnpharmacy2024@gmail.com',
       replyTo: email.trim(),
@@ -185,6 +191,11 @@ app.post('/api/enquiry', async (req, res) => {
           </div>
         </div>
       `,
+    })
+    console.log('Enquiry email sent:', {
+      messageId: mailInfo.messageId,
+      accepted: mailInfo.accepted,
+      response: mailInfo.response,
     })
 
     let sheetSaved = false
