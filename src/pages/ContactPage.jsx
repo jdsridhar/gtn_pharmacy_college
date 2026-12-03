@@ -14,16 +14,34 @@ export default function ContactPage() {
     setLoading(true)
     setError('')
     try {
+      const webhookUrl = import.meta.env.VITE_ENQUIRY_WEBHOOK_URL?.trim()
       const apiBase = import.meta.env.VITE_API_URL || ''
-      const res = await fetch(`${apiBase}/api/enquiry`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
-      })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok) {
-        throw new Error(data.error || 'Failed to send enquiry. Please try again.')
+
+      if (webhookUrl) {
+        const res = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            ...form,
+            submittedAt: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+          }),
+        })
+        const data = await res.json().catch(() => null)
+        if (!res.ok || (data && data.ok === false)) {
+          throw new Error(data?.error || 'Failed to send enquiry. Please try again.')
+        }
+      } else {
+        const res = await fetch(`${apiBase}/api/enquiry`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(form),
+        })
+        const data = await res.json().catch(() => null)
+        if (!res.ok || !data?.ok) {
+          throw new Error(data?.error || 'Enquiry service is unavailable. Please call our admission helpline.')
+        }
       }
+
       setSubmittedCourse(form.course)
       setSubmitted(true)
       setForm({ name: '', email: '', phone: '', course: 'B.Pharm (100 Seats)', message: '' })
