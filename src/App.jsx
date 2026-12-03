@@ -9,7 +9,6 @@ import {
   OurTrustPage,
   LeadershipPage,
   PrincipalPage,
-  FacultyStaffPage,
   HandbookCalendarPage,
 } from './pages/AboutPages'
 import {
@@ -37,6 +36,15 @@ import {
   ContactAdmissionsPage,
   StudentFeePaymentPage,
 } from './pages/AdmissionsPages'
+import {
+  CommitteesOverviewPage,
+  AntiRaggingCommitteePage,
+  InternalComplaintsCommitteePage,
+  GrievanceRedressalCommitteePage,
+  ScStWelfareCommitteePage,
+  IqacCommitteePage,
+  EthicsResearchCommitteePage,
+} from './pages/CommitteePages'
 import ContactPage from './pages/ContactPage'
 
 function ScrollToTop() {
@@ -62,7 +70,6 @@ function App() {
             <Route path="/about/our-trust" element={<OurTrustPage />} />
             <Route path="/about/leadership" element={<LeadershipPage />} />
             <Route path="/about/principal" element={<PrincipalPage />} />
-            <Route path="/about/faculty-staff" element={<FacultyStaffPage />} />
             <Route path="/about/handbook-calendar" element={<HandbookCalendarPage />} />
 
             {/* Academics */}
@@ -82,6 +89,15 @@ function App() {
             <Route path="/campus-life/sports" element={<SportsPage />} />
             <Route path="/campus-life/events" element={<EventsPage />} />
             <Route path="/campus-life/achievements" element={<AchievementsPage />} />
+
+            {/* Committees */}
+            <Route path="/committees" element={<CommitteesOverviewPage />} />
+            <Route path="/committees/anti-ragging" element={<AntiRaggingCommitteePage />} />
+            <Route path="/committees/internal-complaints" element={<InternalComplaintsCommitteePage />} />
+            <Route path="/committees/grievance-redressal" element={<GrievanceRedressalCommitteePage />} />
+            <Route path="/committees/sc-st-welfare" element={<ScStWelfareCommitteePage />} />
+            <Route path="/committees/iqac" element={<IqacCommitteePage />} />
+            <Route path="/committees/ethics-research" element={<EthicsResearchCommitteePage />} />
 
             {/* Admissions */}
             <Route path="/admissions/how-to-apply" element={<HowToApplyPage />} />

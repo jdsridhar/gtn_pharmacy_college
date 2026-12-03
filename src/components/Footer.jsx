@@ -5,6 +5,7 @@ const aboutLinks = [
   { label: 'About Us', to: '/about/about-us' },
   { label: 'Our Trust', to: '/about/our-trust' },
   { label: 'Leadership', to: '/about/leadership' },
+  { label: 'Committees', to: '/committees' },
   { label: 'B.Pharm (100 Seats)', to: '/academics/bpharm' },
   { label: 'D.Pharm (60 Seats)', to: '/academics/dpharm' },
 ]

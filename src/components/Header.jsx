@@ -10,7 +10,6 @@ const navItems = [
       { label: 'Our Trust', to: '/about/our-trust' },
       { label: 'Leadership', to: '/about/leadership' },
       { label: 'Principal', to: '/about/principal' },
-      { label: 'Faculty & Staff', to: '/about/faculty-staff' },
       { label: 'Handbook & Calendar', to: '/about/handbook-calendar' },
     ],
   },
@@ -39,6 +38,18 @@ const navItems = [
       { label: 'Sports', to: '/campus-life/sports' },
       { label: 'Events', to: '/campus-life/events' },
       { label: 'Achievements', to: '/campus-life/achievements' },
+    ],
+  },
+  {
+    label: 'Committees',
+    children: [
+      { label: 'All Committees', to: '/committees' },
+      { label: 'Anti-Ragging Committee', to: '/committees/anti-ragging' },
+      { label: 'Internal Complaints (ICC)', to: '/committees/internal-complaints' },
+      { label: 'Grievance Redressal', to: '/committees/grievance-redressal' },
+      { label: 'SC / ST Welfare', to: '/committees/sc-st-welfare' },
+      { label: 'IQAC', to: '/committees/iqac' },
+      { label: 'Ethics & Research', to: '/committees/ethics-research' },
     ],
   },
   {
@@ -143,7 +154,7 @@ export default function Header() {
                   </button>
                 )}
                 {item.children.length > 0 && openDropdown === item.label && (
-                  <div className="absolute top-full left-0 pt-2 w-52 z-50">
+                  <div className="absolute top-full left-0 pt-2 w-60 z-50">
                     <div className="bg-white border border-gray-100 rounded-md shadow-lg py-1">
                       {item.children.map((child) => (
                         <Link

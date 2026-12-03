@@ -1,6 +1,6 @@
 import PageBanner from '../components/PageBanner'
 import LeadershipSection from '../components/LeadershipSection'
-import { Award, CheckCircle2, Calendar, BookOpen, Users, Building2 } from 'lucide-react'
+import { Award, CheckCircle2, Calendar, BookOpen, Building2 } from 'lucide-react'
 
 export function AboutUsPage() {
   return (
@@ -199,71 +199,11 @@ export function PrincipalPage() {
   )
 }
 
-export function FacultyStaffPage() {
-  const departments = [
-    {
-      name: 'Department of Pharmaceutics',
-      focus: 'Dosage form design, formulation development, industrial pharmacy, and biopharmaceutics.',
-    },
-    {
-      name: 'Department of Pharmaceutical Chemistry',
-      focus: 'Medicinal chemistry, organic synthesis, pharmaceutical analysis, and quality assurance.',
-    },
-    {
-      name: 'Department of Pharmacology',
-      focus: 'Drug action mechanisms, toxicology, clinical pharmacology, and experimental pharmacology.',
-    },
-    {
-      name: 'Department of Pharmacognosy',
-      focus: 'Medicinal plants, phytochemistry, herbal formulations, and natural product research.',
-    },
-    {
-      name: 'Department of Pharmacy Practice',
-      focus: 'Hospital pharmacy, community pharmacy, patient counseling, and clinical care.',
-    },
-  ]
-
-  return (
-    <div>
-      <PageBanner
-        category="About"
-        title="Faculty & Staff"
-        subtitle="Dedicated academicians and pharmacy professionals mentoring our inaugural batch."
-      />
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12">
-            <h2 className="text-3xl font-bold mb-4" style={{ fontFamily: 'Georgia, serif', color: '#27442B' }}>
-              Academic Departments
-            </h2>
-            <p className="text-gray-600 leading-relaxed">
-              Our faculty team is appointed strictly in accordance with Pharmacy Council of India (PCI) and
-              The Tamil Nadu Dr. M.G.R. Medical University norms, bringing together experienced professors,
-              researchers, and clinical mentors for both B.Pharm and D.Pharm students.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {departments.map((dept) => (
-              <div key={dept.name} className="p-6 rounded-2xl border border-gray-100 bg-[#CBE0B9] hover:shadow-md transition-shadow">
-                <Users size={28} style={{ color: '#567A5A' }} className="mb-4" />
-                <h3 className="text-lg font-bold mb-2" style={{ color: '#27442B' }}>
-                  {dept.name}
-                </h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{dept.focus}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
-  )
-}
-
 export function HandbookCalendarPage() {
   const milestones = [
     { date: 'June 2026', event: 'Admissions Open for 1st Batch (B.Pharm 100 Seats & D.Pharm 60 Seats)' },
     { date: 'July 2026', event: 'Counseling, Document Verification & Seat Allotment' },
-    { date: 'August 2026', event: 'Inaugural Batch Induction & Orientation Programme' },
+    { date: 'October 2026', event: 'Inaugural Batch Induction & Orientation Programme' },
     { date: 'September 2026', event: 'Commencement of Odd Semester / First Year Classes' },
     { date: 'November 2026', event: 'First Internal Assessment & Practical Evaluations' },
     { date: 'January 2027', event: 'University / Board Theory & Practical Examinations' },

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { GraduationCap, BookOpen, ArrowRight, Users, Award } from 'lucide-react'
 
 const programmes = [
@@ -13,6 +14,7 @@ const programmes = [
     color: '#27442B',
     icon: GraduationCap,
     badge: 'UG Programme',
+    to: '/academics/bpharm',
   },
   {
     degree: 'D.Pharm',
@@ -26,6 +28,7 @@ const programmes = [
     color: '#1E3622',
     icon: BookOpen,
     badge: 'Diploma Programme',
+    to: '/academics/dpharm',
   },
 ]
 
@@ -122,13 +125,13 @@ export default function ProgrammesSection() {
                       </li>
                     ))}
                   </ul>
-                  <a
-                    href="#"
+                  <Link
+                    to={prog.to}
                     className="inline-flex items-center gap-2 text-sm font-semibold transition-colors group-hover:gap-3"
                     style={{ color: prog.color }}
                   >
                     Learn More <ArrowRight size={16} />
-                  </a>
+                  </Link>
                 </div>
               </div>
             )

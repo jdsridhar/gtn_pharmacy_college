@@ -3,7 +3,7 @@ import { MapPin, Calendar } from 'lucide-react'
 const events = [
   {
     day: '01',
-    month: 'AUG',
+    month: 'OCT',
     year: '2026',
     title: 'Inaugural Batch Orientation',
     location: 'GTN College of Pharmacy',

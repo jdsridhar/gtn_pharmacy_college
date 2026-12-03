@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { CirclePlay, Quote, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Quote, ChevronLeft, ChevronRight } from 'lucide-react'
 
 const highlights = [
   {
@@ -52,17 +52,17 @@ export default function TestimonialsSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left: Video tour */}
-          <div className="flex flex-col items-center lg:items-start gap-6">
-            <a
-              href="https://youtu.be/QFEEwKysTGk"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-24 h-24 rounded-full border-4 border-white/50 flex items-center justify-center text-white hover:border-[#567A5A] hover:scale-110 transition-all duration-300"
-              style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}
-              aria-label="Play GTN Campus Video Tour"
-            >
-              <CirclePlay size={48} className="text-white" />
-            </a>
+          <div className="flex flex-col gap-4">
+            <div className="w-full aspect-video rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-black/50">
+              <iframe
+                className="w-full h-full"
+                src="https://www.youtube.com/embed/EwAKd38hGOQ?si=W6tLcc-K6gN_FfHk"
+                title="GTN Campus Video Tour"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
             <div className="text-center lg:text-left">
               <p className="text-white font-semibold text-lg">GTN Campus Video Tour</p>
               <p className="text-white/60 text-sm">Explore our Dindigul campus on YouTube</p>
